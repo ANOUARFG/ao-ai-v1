@@ -1,0 +1,43 @@
+{
+  "app_name": "Tender AI Service",
+  "version": "1.0.0",
+  "debug": true,
+  "api": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "prefix": "/api/v1"
+  },
+  "document_processing": {
+    "supported_extensions": ["pdf", "docx", "txt"],
+    "max_chunk_size": 1800,
+    "default_chunk_overlap": 200
+  },
+  {
+  "llm": {
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "api_key": "API_KEY",
+    "temperature": 0.1,
+    "max_output_tokens": 2048
+   },
+  "vector_store": {
+    "provider": "qdrant",
+    "host": "localhost",
+    "port": 6333,
+    "collection_name": "tenders_chunks"
+  },
+  "database": {
+    "driver": "mysql",
+    "host": "localhost",
+    "port": 3306,
+    "name": "tenders_db",
+    "user": "root",
+    "password": ""
+  },
+  "storage": {
+    "temp_dir": "/tmp"
+  },
+  "logging": {
+    "level": "INFO"
+  }
+}
